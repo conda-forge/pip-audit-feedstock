@@ -11,7 +11,28 @@ Summary: A tool for scanning Python environments for known vulnerabilities
 
 Development: https://github.com/pypa/pip-audit
 
-A tool for scanning Python environments for known vulnerabilities
+Documentation: https://github.com/trailofbits/pip-audit
+
+`pip-audit` is a tool for scanning Python environments for packages
+with known vulnerabilities. It uses the Python Packaging Advisory Database
+(https://github.com/pypa/advisory-db) via the
+[PyPI JSON API](https://warehouse.pypa.io/api-reference/json.html) as a source
+of vulnerability reports.
+
+This project is developed by [Trail of Bits](https://www.trailofbits.com/) with
+support from Google. This is not an official Google product.
+
+**Features**
+
+- Support for auditing local environments and requirements-style files
+- Support for multiple vulnerability services
+  ([PyPI](https://warehouse.pypa.io/api-reference/json.html#known-vulnerabilities),
+  [OSV](https://osv.dev/docs/))
+- Support for emitting
+  [SBOMs](https://en.wikipedia.org/wiki/Software_bill_of_materials) in
+  [CycloneDX](https://cyclonedx.org/) XML or JSON
+- Human and machine-readable output formats (columnar, JSON)
+- Seamlessly reuses your existing local `pip` caches
 
 Current build status
 ====================
