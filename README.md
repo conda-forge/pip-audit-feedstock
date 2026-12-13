@@ -3,13 +3,13 @@ About pip-audit-feedstock
 
 Feedstock license: [BSD-3-Clause](https://github.com/conda-forge/pip-audit-feedstock/blob/main/LICENSE.txt)
 
-Home: https://github.com/trailofbits/pip-audit
+Home: https://pypi.org/project/pip-audit/
 
 Package license: Apache-2.0
 
 Summary: A tool for scanning Python environments for known vulnerabilities
 
-Development: https://github.com/trailofbits/pip-audit
+Development: https://github.com/pypa/pip-audit
 
 Documentation: https://github.com/trailofbits/pip-audit
 
@@ -33,7 +33,6 @@ support from Google. This is not an official Google product.
   [CycloneDX](https://cyclonedx.org/) XML or JSON
 - Human and machine-readable output formats (columnar, JSON)
 - Seamlessly reuses your existing local `pip` caches
-
 
 Current build status
 ====================
@@ -66,31 +65,73 @@ conda config --add channels conda-forge
 conda config --set channel_priority strict
 ```
 
-Once the `conda-forge` channel has been enabled, `pip-audit` can be installed with `conda`:
+How to use
+----------
+
+<details>
+<summary>With conda</summary>
 
 ```
 conda install pip-audit
 ```
 
-or with `mamba`:
+</details>
+
+<details>
+<summary>With mamba</summary>
 
 ```
 mamba install pip-audit
 ```
 
-It is possible to list all of the versions of `pip-audit` available on your platform with `conda`:
+</details>
+
+<details>
+<summary>With pixi</summary>
+
+```
+# for adding to your local project
+pixi add pip-audit
+# for installing globally
+pixi global install pip-audit
+```
+
+</details>
+
+Search package versions
+-----------------------
+
+It is possible to list all of the versions of `pip-audit` available on your platform:
+
+<details>
+<summary>With conda</summary>
 
 ```
 conda search pip-audit --channel conda-forge
 ```
 
-or with `mamba`:
+</details>
+
+<details>
+<summary>With mamba</summary>
 
 ```
 mamba search pip-audit --channel conda-forge
 ```
 
-Alternatively, `mamba repoquery` may provide more information:
+</details>
+
+<details>
+<summary>With pixi</summary>
+
+```
+pixi search pip-audit --channel conda-forge
+```
+
+</details>
+
+<details>
+<summary>With mamba repoquery, which may provide more information</summary>
 
 ```
 # Search all versions available on your platform:
@@ -102,6 +143,9 @@ mamba repoquery whoneeds pip-audit --channel conda-forge
 # List dependencies of `pip-audit`:
 mamba repoquery depends pip-audit --channel conda-forge
 ```
+
+</details>
+
 
 
 About conda-forge
@@ -118,9 +162,7 @@ for each of the installable packages. Such a repository is known as a *feedstock
 A feedstock is made up of a conda recipe (the instructions on what and how to build
 the package) and the necessary configurations for automatic building using freely
 available continuous integration services. Thanks to the awesome service provided by
-[Azure](https://azure.microsoft.com/en-us/services/devops/), [GitHub](https://github.com/),
-[CircleCI](https://circleci.com/), [AppVeyor](https://www.appveyor.com/),
-[Drone](https://cloud.drone.io/welcome), and [TravisCI](https://travis-ci.com/)
+[Azure](https://azure.microsoft.com/en-us/services/devops/) and [GitHub](https://github.com/)
 it is possible to build and upload installable packages to the
 [conda-forge](https://anaconda.org/conda-forge) [anaconda.org](https://anaconda.org/)
 channel for Linux, Windows and OSX respectively.

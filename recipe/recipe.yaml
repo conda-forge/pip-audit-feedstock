@@ -1,56 +1,64 @@
-{% set name = "pip-audit" %}
-{% set version = "2.10.1" %}
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "2.10.1"
 
 package:
-  name: {{ name|lower }}
-  version: {{ version }}
+  name: pip-audit
+  version: ${{ version }}
 
 source:
-  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/pip_audit-{{ version }}.tar.gz
+  url: https://files.pythonhosted.org/packages/source/p/pip-audit/pip_audit-${{ version }}.tar.gz
   sha256: 1eb4565d19ebe5d48996f4b770b4d2b32887e12cb12cfa637f1a064011b55ffc
 
 build:
-  entry_points:
-    - pip-audit = pip_audit._cli:audit
+  number: 1
   noarch: python
-  script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
-  number: 0
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
 
 requirements:
   host:
-    - python {{ python_min }}
-    - flit-core >=3.2,<4
+    - python ${{ python_min }}.*
     - pip
+    - flit-core >=3.2,<4
   run:
-    - tomli >=2.2.1
-    - tomli-w >=1.2.0
-    - platformdirs >=4.2.0
-    - python >={{ python_min }}
-    - cachecontrol >=0.13.0
-    - cyclonedx-python-lib >=5,<12
+    - python >=${{ python_min }}
     - html5lib >=1.1
+    - toml >=0.10
+    - cachecontrol >=0.13.0
+    - cyclonedx-python-lib <12,>=5
     - packaging >=23.0.0
     - pip-api >=0.0.28
     - pip-requirements-parser >=32.0.0
     - requests >=2.31.0
     - rich >=12.4
-    - toml >=0.10
+    - tomli >=2.2.1
+    - tomli-w >=1.2.0
+    - platformdirs >=4.2.0
 
-test:
-  imports:
-    - pip_audit
-  commands:
-    - pip check
-    - pip-audit --help
-  requires:
-    - pip
-    - python {{ python_min }}
+tests:
+  - python:
+      imports:
+        - pip_audit
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+  - requirements:
+      run:
+        - pip
+        - python ${{ python_min }}.*
+    script:
+      - pip check
+      - pip-audit --help
 
 about:
-  home: https://github.com/trailofbits/pip-audit
-  summary: A tool for scanning Python environments for known vulnerabilities
+  homepage: https://pypi.org/project/pip-audit/
   license: Apache-2.0
   license_file: LICENSE
+  summary: A tool for scanning Python environments for known vulnerabilities
+  repository: https://github.com/pypa/pip-audit
   description: |
     `pip-audit` is a tool for scanning Python environments for packages
     with known vulnerabilities. It uses the Python Packaging Advisory Database
@@ -72,8 +80,7 @@ about:
       [CycloneDX](https://cyclonedx.org/) XML or JSON
     - Human and machine-readable output formats (columnar, JSON)
     - Seamlessly reuses your existing local `pip` caches
-  doc_url: https://github.com/trailofbits/pip-audit
-  dev_url: https://github.com/trailofbits/pip-audit
+  documentation: https://github.com/trailofbits/pip-audit
 
 extra:
   recipe-maintainers:
