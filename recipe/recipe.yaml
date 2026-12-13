@@ -45,6 +45,13 @@ tests:
       python_version:
         - ${{ python_min }}.*
         - "*"
+  - requirements:
+      run:
+        - pip
+        - python ${{ python_min }}.*
+    script:
+      - pip check
+      - pip-audit --help
 
 about:
   homepage: https://pypi.org/project/pip-audit/
