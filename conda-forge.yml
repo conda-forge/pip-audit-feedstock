@@ -6,6 +6,6 @@ conda_build:
   pkg_format: '2'
 bot:
   automerge: true
-  inspection: update-all
+  inspection: update
 conda_build_tool: rattler-build
 conda_install_tool: pixi
